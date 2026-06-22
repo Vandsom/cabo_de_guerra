@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cabo de Guerra - Quiz Educacional</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Tela Home -->
+        <div id="home-screen" class="screen active">
+            <h1>Cabo de Guerra!</h1>
+            <h2>Quiz Educacional</h2>
+
+            <button id="btn-go-config" class="btn primary-btn" style="margin-top: 2rem; margin-bottom: 2rem;">Começar</button>
+
+            <div class="marquee-container">
+                <div class="marquee-content" id="home-marquee">
+                    <!-- Avatares animados inseridos via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Configuração -->
+        <div id="config-screen" class="screen">
+            <h1>Configuração do Quiz</h1>
+            <p>O que vocês querem aprender hoje?</p>
+            <div class="config-panel" style="margin: 2rem auto;">
+                <div class="input-group">
+                    <label for="quiz-topic">Assunto da Pesquisa:</label>
+                    <input type="text" id="quiz-topic" placeholder="Ex: Astronomia, Revolução Francesa..." required>
+                </div>
+                <div class="input-group">
+                    <label for="quiz-level">Nível de Dificuldade:</label>
+                    <select id="quiz-level">
+                        <option value="Ensino Fundamental">Ensino Fundamental</option>
+                        <option value="Ensino Médio" selected>Ensino Médio</option>
+                        <option value="Ensino Superior">Ensino Superior</option>
+                    </select>
+                </div>
+            </div>
+            <button id="btn-save-config" class="btn primary-btn">Salvar</button>
+        </div>
+
+        <!-- Tela VS -->
+        <div id="vs-screen" class="screen" style="display: none;">
+            <div class="vs-container">
+                <div class="fighter blue-fighter">
+                    <div id="vs-avatar-blue" class="vs-avatar"></div>
+                    <h3 id="vs-name-blue" style="color: var(--blue-team); margin-top: 10px;">Equipe Azul</h3>
+                </div>
+                <div class="vs-text">VS</div>
+                <div class="fighter red-fighter">
+                    <div id="vs-avatar-red" class="vs-avatar"></div>
+                    <h3 id="vs-name-red" style="color: var(--red-team); margin-top: 10px;">Equipe Vermelha</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Seleção de Avatares -->
+        <div id="avatar-screen" class="screen">
+            <h1>Escolha suas Equipes</h1>
+
+            <div class="team-selection">
+                <div class="team-setup team-blue-setup">
+                    <h3>Equipe Azul</h3>
+                    <div class="avatar-grid" id="blue-avatar-grid">
+                        <!-- Avatares inseridos via JS -->
+                    </div>
+                </div>
+                <div class="team-setup team-red-setup">
+                    <h3>Equipe Vermelha</h3>
+                    <div class="avatar-grid" id="red-avatar-grid">
+                        <!-- Avatares inseridos via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="loading-container" class="hidden">
+                <div class="spinner"></div>
+                <p id="loading-text">Gerando perguntas com IA...</p>
+            </div>
+
+            <button id="btn-start" class="btn primary-btn">Gerar Perguntas e Jogar</button>
+        </div>
+
+        <!-- Tela do Jogo -->
+        <div id="game-screen" class="screen">
+            <header class="game-header">
+                <div class="team-info team-blue">
+                    <div class="team-details">
+                        <span class="team-name">Equipe Azul</span>
+                        <span class="team-wins" id="wins-blue">Vitórias: 0</span>
+                    </div>
+                    <div class="avatar"><img src="assets/jobs.png" alt="Equipe Azul"></div>
+                </div>
+                <div class="game-status">
+                    <div class="turn-indicator">
+                        <span id="turn-text">Turno da Equipe Azul</span>
+                    </div>
+                </div>
+                <div class="team-info team-red">
+                    <div class="avatar"><img src="assets/gates.png" alt="Equipe Vermelha"></div>
+                    <div class="team-details team-details-red">
+                        <span class="team-name">Equipe Vermelha</span>
+                        <span class="team-wins" id="wins-red">Vitórias: 0</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="tug-of-war-arena">
+                <div class="center-mark"></div>
+                <div id="rope-container">
+                    <div id="rope"></div>
+                    <div id="knot"></div>
+                    <div id="character-blue" class="character blue"><img src="assets/jobs.png" alt="Azul"></div>
+                    <div id="character-red" class="character red"><img src="assets/gates.png" alt="Vermelho"></div>
+                </div>
+            </div>
+
+            <div class="quiz-container">
+                <div id="feedback-message" class="hidden">Resposta Correta!</div>
+                <h2 id="question-text">Carregando pergunta...</h2>
+                <div class="quiz-content">
+                    <div class="battle-actions side-actions">
+                        <div class="timer-indicator" aria-label="Tempo restante">
+                            <span id="timer-text">20</span>s
+                        </div>
+                        <button id="btn-quit" class="btn quit-btn" title="Encerrar a partida atual" aria-label="Encerrar partida">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                            Encerrar
+                        </button>
+                    </div>
+                    <div id="options-container" class="options-grid">
+                        <!-- Opções serão inseridas aqui via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Fim de Jogo -->
+        <div id="end-screen" class="screen">
+            <h1 id="winner-text">A Equipe Azul Venceu!</h1>
+            <div class="winner-avatar" id="winner-avatar"><img src="assets/jobs.png" alt="Vencedor"></div>
+            <p class="rematch-question">Desejam jogar uma nova partida?</p>
+            <div class="end-actions">
+                <button id="btn-same-topic" class="btn primary-btn">Mesmo Tema</button>
+                <button id="btn-change-topic" class="btn secondary-btn">Mudar Tema</button>
+                <button id="btn-restart" class="btn quit-btn">Encerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        <p>Créditos: Prof. Vandson Souza Silva</p>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

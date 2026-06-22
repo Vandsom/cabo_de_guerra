@@ -1,0 +1,1112 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    --primary-color: #4CAF50;
+    --primary-hover: #45a049;
+    --blue-team: #3b82f6;
+    --red-team: #ef4444;
+    --text-main: #1f2937;
+    --text-light: #6b7280;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    --transition-speed: 0.3s;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#app {
+    width: 95%;
+    max-width: 1400px;
+    height: 95vh;
+    max-height: 900px;
+    background: var(--card-bg);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-speed) ease, visibility var(--transition-speed) ease;
+    z-index: 1;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 10;
+}
+
+#home-screen {
+    background-image: url('assets/fundo.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#home-screen h1 {
+    font-size: 5.5rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    -webkit-text-stroke: 2px #ffffff;
+    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.4));
+    animation: titlePop 2s infinite ease-in-out alternate;
+}
+
+@keyframes titlePop {
+    0% { 
+        transform: scale(1) translateY(0); 
+        filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.4)); 
+    }
+    100% { 
+        transform: scale(1.08) translateY(-10px); 
+        filter: drop-shadow(0 20px 25px rgba(0, 0, 0, 0.5)); 
+    }
+}
+
+#home-screen h2 {
+    font-size: 2.8rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    color: var(--text-main);
+    text-shadow: 0 4px 15px rgba(255, 255, 255, 0.7);
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-align: center;
+    background: linear-gradient(90deg, var(--blue-team), var(--red-team));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+p {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+    text-align: center;
+    max-width: 500px;
+}
+
+/* Botoes */
+.btn {
+    padding: 1rem 2.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    font-family: 'Outfit', sans-serif;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.secondary-btn {
+    background-color: #f3f4f6;
+    color: var(--text-main);
+}
+
+.secondary-btn:hover {
+    background-color: #e5e7eb;
+}
+
+/* Botão de Encerrar Partida */
+.battle-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.quiz-content {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    justify-content: center;
+}
+
+.side-actions {
+    flex-shrink: 0;
+}
+
+.quit-btn {
+    background-color: #fee2e2;
+    color: var(--red-team);
+    padding: 0.55rem 1.1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: 2px solid #fecaca;
+    border-radius: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.15);
+}
+.quit-btn:hover {
+    background-color: var(--red-team);
+    color: white;
+    border-color: var(--red-team);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.3);
+}
+.quit-btn:active {
+    transform: translateY(0);
+}
+
+/* Marquee Animado (Home) */
+.marquee-container {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    padding: 2rem 0;
+    margin: 6rem 0 1rem 0;
+    background: rgba(248, 250, 252, 0.9);
+    border-radius: 16px;
+}
+
+.marquee-content {
+    display: inline-flex;
+    gap: 2rem;
+    animation: marquee 20s linear infinite;
+}
+
+.marquee-item {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+}
+
+.marquee-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+}
+
+/* Seleção de Equipes */
+.team-selection {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    width: 100%;
+    justify-content: center;
+}
+
+.team-setup {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    flex: 1;
+    max-width: 300px;
+}
+
+.team-setup h3 {
+    text-align: center;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.team-blue-setup h3 { color: var(--blue-team); }
+.team-red-setup h3 { color: var(--red-team); }
+
+.avatar-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+}
+
+.avatar-option {
+    background: #f3f4f6;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    transition: all var(--transition-speed);
+    gap: 0.25rem;
+}
+
+.avatar-visual {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+}
+
+.avatar-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.avatar-label {
+    font-size: 0.65rem;
+    text-align: center;
+    color: var(--text-main);
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.avatar-option:hover {
+    transform: scale(1.1);
+    background: #e5e7eb;
+}
+
+.avatar-option.selected-blue {
+    border-color: var(--blue-team);
+    background: #eff6ff;
+}
+
+.avatar-option.selected-red {
+    border-color: var(--red-team);
+    background: #fef2f2;
+}
+
+
+
+/* Painel de Configuração IA */
+.config-panel {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 1.5rem;
+}
+
+.config-panel h3 {
+    text-align: center;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    color: var(--text-main);
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+}
+
+.input-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--text-light);
+}
+
+.input-group input,
+.input-group select {
+    padding: 0.8rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    transition: border-color var(--transition-speed);
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* Loading */
+#loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.spinner {
+    border: 4px solid rgba(0,0,0,0.1);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border-left-color: var(--primary-color);
+    animation: spin 1s linear infinite;
+    margin-bottom: 0.5rem;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+#loading-text {
+    font-size: 1rem;
+    color: var(--primary-color);
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Jogo - Header */
+.game-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.team-info {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.team-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.team-details-red {
+    align-items: flex-start;
+}
+
+.team-name {
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.team-wins {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.team-blue .team-name { color: var(--blue-team); }
+.team-red .team-name { color: var(--red-team); }
+
+.game-status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.avatar {
+    background: white;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.turn-indicator {
+    background: #f3f4f6;
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+}
+
+.timer-indicator {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #111827;
+    color: white;
+    border: 4px solid #fbbf24;
+    box-shadow: 0 8px 20px rgba(17, 24, 39, 0.18);
+    font-weight: 800;
+    line-height: 1;
+}
+
+#timer-text {
+    font-size: 2.2rem;
+}
+
+.timer-indicator.warning {
+    background: #7f1d1d;
+    border-color: #ef4444;
+    animation: timerPulse 0.8s ease-in-out infinite;
+}
+
+/* Arena Cabo de Guerra */
+.tug-of-war-arena {
+    width: 100%;
+    height: 430px;
+    position: relative;
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 2px dashed #e5e7eb;
+    padding: 0 1rem;
+}
+
+.center-mark {
+    position: absolute;
+    height: 100%;
+    width: 4px;
+    background-color: #e5e7eb;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 0;
+}
+
+#rope-container {
+    width: 58%;
+    position: relative;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    /* A posição 0 é no centro. Vai de -X (azul ganha) a +X (vermelho ganha) */
+    transform: translateX(0px);
+    z-index: 2;
+}
+
+#rope {
+    width: 100%;
+    height: 12px;
+    background: repeating-linear-gradient(
+        45deg,
+        #d4a373,
+        #d4a373 10px,
+        #c38d59 10px,
+        #c38d59 20px
+    );
+    border-radius: 6px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+#knot {
+    width: 22px;
+    height: 34px;
+    background-color: #ef4444; /* Fita vermelha no meio */
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+    z-index: 3;
+}
+
+.character {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.2));
+    transition: transform 0.2s ease;
+    width: 96px;
+    height: 96px;
+}
+
+.character img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    transition: filter 0.5s ease, transform 0.5s ease;
+}
+
+.character.blue { left: 10px; }
+.character.red { right: 10px; }
+
+/* Estados de humor baseados na performance */
+.character.winning img {
+    filter: brightness(1.2) drop-shadow(0 0 10px gold);
+    transform: scale(1.2);
+}
+
+.character.losing img {
+    filter: grayscale(1) opacity(0.6);
+    transform: scale(0.8) rotate(-10deg);
+}
+
+.character.melting img {
+    animation: meltDown 0.9s ease-in forwards;
+    transform-origin: bottom center;
+}
+
+/* Animação de puxar */
+@keyframes pullLeft {
+    0% { transform: translateY(-50%) rotate(0deg); }
+    50% { transform: translateY(-50%) rotate(-15deg) translateX(-10px); }
+    100% { transform: translateY(-50%) rotate(0deg); }
+}
+
+@keyframes pullRight {
+    0% { transform: translateY(-50%) rotate(0deg); }
+    50% { transform: translateY(-50%) rotate(15deg) translateX(10px); }
+    100% { transform: translateY(-50%) rotate(0deg); }
+}
+
+.pulling-left .character.blue { animation: pullLeft 0.5s ease; }
+.pulling-right .character.red { animation: pullRight 0.5s ease; }
+
+/* ===== Efeito de corda sobrando (slack) ===== */
+
+/* Quando Azul está quase ganhando: a corda sobra do lado Vermelho */
+.rope-slack-blue #rope {
+    animation: ropeSlackRight 1.2s ease-in-out infinite alternate;
+    transform-origin: left center;
+}
+
+/* Quando Vermelho está quase ganhando: a corda sobra do lado Azul */
+.rope-slack-red #rope {
+    animation: ropeSlackLeft 1.2s ease-in-out infinite alternate;
+    transform-origin: right center;
+}
+
+@keyframes ropeSlackRight {
+    0% {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        transform: scaleY(1);
+    }
+    100% {
+        /* A corda "pende" do lado direito */
+        clip-path: polygon(0 0, 100% 15%, 100% 100%, 0 100%);
+        transform: scaleY(1.3);
+    }
+}
+
+@keyframes ropeSlackLeft {
+    0% {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        transform: scaleY(1);
+    }
+    100% {
+        /* A corda "pende" do lado esquerdo */
+        clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
+        transform: scaleY(1.3);
+    }
+}
+
+/* Sway sutil na corda inteira quando há folga */
+.rope-slack-blue #rope-container,
+.rope-slack-red #rope-container {
+    animation: ropeSway 2s ease-in-out infinite;
+}
+
+@keyframes ropeSway {
+    0%, 100% { filter: none; }
+    50% { filter: drop-shadow(0 6px 4px rgba(0,0,0,0.15)); }
+}
+
+@keyframes timerPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+@keyframes meltDown {
+    0% {
+        opacity: 1;
+        filter: saturate(1);
+        transform: scale(1);
+    }
+    70% {
+        opacity: 0.75;
+        filter: blur(1px) saturate(1.5);
+        transform: scaleX(1.25) scaleY(0.35) translateY(28px);
+    }
+    100% {
+        opacity: 0;
+        filter: blur(3px) saturate(1.8);
+        transform: scaleX(1.55) scaleY(0.08) translateY(44px);
+    }
+}
+
+/* Balão de provocação dos personagens */
+.speech-bubble {
+    position: absolute;
+    bottom: 110%;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    background: white;
+    color: var(--text-main);
+    padding: 0.4rem 0.8rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    opacity: 0;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: white;
+}
+
+.speech-bubble.active {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+}
+
+/* Quiz Container */
+.quiz-container {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    width: 100%;
+}
+
+#feedback-message {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px;
+    transition: opacity 0.3s ease;
+}
+
+.hidden { opacity: 0; pointer-events: none; }
+
+.feedback-correct {
+    background-color: #d1fae5;
+    color: #059669;
+}
+
+.feedback-wrong {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+#question-text {
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-weight: 600;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    justify-content: center;
+}
+
+.option-btn {
+    background: white;
+    border: 2px solid #e5e7eb;
+    padding: 1.2rem;
+    font-size: 1.1rem;
+    font-family: 'Outfit', sans-serif;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-align: left;
+}
+
+.option-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    font-weight: 800;
+    font-size: 1rem;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.option-btn:hover:not(:disabled) .option-letter {
+    transform: scale(1.15);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.45);
+}
+
+.option-text {
+    flex: 1;
+}
+
+.option-btn:hover:not(:disabled) {
+    border-color: var(--primary-color);
+    background-color: #f0fdf4;
+    transform: translateY(-2px);
+}
+
+.option-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.option-btn.correct {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.option-btn.wrong {
+    background-color: var(--red-team);
+    color: white;
+    border-color: var(--red-team);
+}
+
+/* Fim de jogo */
+.rematch-question {
+    margin-bottom: 1.2rem;
+    font-weight: 600;
+}
+
+.end-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.winner-avatar {
+    margin: 2rem 0;
+    animation: bounce 2s infinite ease-in-out;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.winner-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Responsividade Mobile e Tablets */
+@media (max-width: 768px) {
+    #app {
+        width: 100%;
+        height: 100vh;
+        max-height: 100vh;
+        border-radius: 0;
+    }
+
+    .screen {
+        padding: 1rem;
+    }
+
+    .game-header {
+        padding: 0.5rem 1rem;
+        gap: 0.5rem;
+    }
+
+    .team-info {
+        gap: 0.4rem;
+    }
+
+    .team-name {
+        font-size: 0.9rem;
+    }
+
+    .team-wins {
+        font-size: 0.75rem;
+    }
+
+    .avatar {
+        width: 40px;
+        height: 40px;
+    }
+
+    .turn-indicator {
+        font-size: 0.8rem;
+        padding: 0.3rem 0.5rem;
+        text-align: center;
+    }
+
+    .game-status {
+        gap: 0.3rem;
+    }
+
+    .timer-indicator {
+        width: 58px;
+        height: 58px;
+        border-width: 3px;
+    }
+
+    #timer-text {
+        font-size: 1.5rem;
+    }
+
+    .battle-actions {
+        top: 0.4rem;
+        left: 0.4rem;
+        gap: 0.45rem;
+    }
+
+    .quit-btn {
+        padding: 0.35rem 0.7rem;
+        font-size: 0.75rem;
+    }
+
+    .quit-btn svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.2rem; }
+
+    .tug-of-war-arena {
+        height: 280px;
+        margin-top: 60px;
+    }
+
+    #rope-container {
+        width: 56%;
+    }
+
+    .character {
+        width: 64px;
+        height: 64px;
+    }
+
+    .character.blue { left: 6px; }
+    .character.red { right: 6px; }
+
+    #question-text {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+    }
+
+    .options-grid {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+
+    .option-btn {
+        padding: 1rem;
+        font-size: 1rem;
+    }
+
+    .team-selection {
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: center;
+    }
+
+    .team-setup {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .avatar-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* =========================================
+   Tela VS - Estilo Mortal Kombat
+   ========================================= */
+#vs-screen {
+    background: radial-gradient(circle, #2a2a2a 0%, #000000 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100; /* Garante que fique por cima de tudo */
+}
+
+.vs-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    width: 100%;
+    overflow: hidden;
+}
+
+.fighter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Animações de entrada dos lutadores */
+.blue-fighter {
+    animation: slideInLeft 0.8s ease-out forwards;
+}
+
+.red-fighter {
+    animation: slideInRight 0.8s ease-out forwards;
+}
+
+.vs-avatar {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 5px solid #fff;
+    overflow: hidden;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 4rem; /* Caso seja emoji */
+}
+
+.blue-fighter .vs-avatar {
+    border-color: var(--blue-team);
+    box-shadow: 0 0 40px var(--blue-team);
+}
+
+.red-fighter .vs-avatar {
+    border-color: var(--red-team);
+    box-shadow: 0 0 40px var(--red-team);
+}
+
+.vs-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* O clássico texto VS pulsando */
+.vs-text {
+    font-size: 6rem;
+    font-weight: 900;
+    font-style: italic;
+    color: #ffd700; /* Amarelo ouro */
+    text-shadow: 0 0 20px #ff0000, 4px 4px 0px #8b0000;
+    animation: pulseVs 0.5s infinite alternate;
+}
+
+/* Keyframes das animações */
+@keyframes slideInLeft {
+    from { transform: translateX(-100vw); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(100vw); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes pulseVs {
+    from { transform: scale(1); }
+    to { transform: scale(1.2); }
+}
+
+/* Footer de Créditos */
+.app-footer {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    text-align: center;
+    z-index: 10;
+}
+
+.app-footer p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin: 0 auto;
+    max-width: 100%;
+}
